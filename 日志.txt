@@ -1,0 +1,168 @@
+#	Result	Protocol	Host	URL	Body	Caching	Content-Type	Process	Comments	Custom	
+1	200	HTTPS	ingest.prod.verisoul.ai	/worker	15		application/json	firefox:46952			
+2	200	HTTP	Tunnel to	ingest.prod.verisoul.ai:443	0						
+3	200	HTTPS	app.warp.dev	/login?redirect_to=/teams_discovery	7,022		text/html; charset=utf-8	firefox:46952			
+4	200	HTTP	Tunnel to	app.warp.dev:443	0						
+5	204	HTTPS	www.google-analytics.com	/g/collect?v=2&tid=G-5NBFZJQ82M&gtm=45je5a11v887239805za200zd887239805&_p=1759746630133&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1654669252.1759719224&ul=zh-cn&sr=1280x720&frm=0&pscdl=noapi&_eu=AEAAAAQ&_s=4&tag_exp=101509157~103116026~103200004~103233427~104527906~104528501~104684208~104684211~104948813~115480709~115616985~115834636~115834638&dl=https%3A%2F%2Fapp.warp.dev%2Flogin%3Fredirect_to%3D%2Fteams_discovery&dr=https%3A%2F%2Fapp.warp.dev%2Fteams_discovery&sid=1759748785&sct=3&seg=1&dt=Warp&en=page_view&_et=766&tfd=2161661	0	no-cache, no-store, must-revalidate; Expires: Fri, 01 Jan 1990 00:00:00 GMT	text/plain	firefox:46952			
+6	200	HTTP	Tunnel to	www.google-analytics.com:443	0						
+7	200	HTTPS	app.warp.dev	/_rs/cdn/v3/modern/rsa.min.js	32,863	no-store	application/javascript	firefox:46952			
+8	200	HTTP	Tunnel to	v.warp.dev:443	0			firefox:46952			
+9	200	HTTP	Tunnel to	www.googletagmanager.com:443	0			firefox:46952			
+10	200	HTTPS	v.warp.dev	/prod/bundle.js	130,054	public,max-age=300,s-maxage=31536000,immutable	text/javascript	firefox:46952			
+11	200	HTTP	Tunnel to	api.rudderstack.com:443	0			firefox:46952			
+12	200	HTTPS	www.googletagmanager.com	/gtag/js?id=G-5NBFZJQ82M	139,637	private, max-age=900; Expires: Mon, 06 Oct 2025 11:06:31 GMT	application/javascript; charset=UTF-8	firefox:46952			
+13	204	HTTPS	api.rudderstack.com	/sourceConfig/?p=cdn&v=3.24.2&build=modern&writeKey=2jfO1dc5oYR9MQnInafcKZ70EoB&lockIntegrationsVersion=true&lockPluginsVersion=true	0			firefox:46952			
+14	200	HTTPS	ingest.prod.verisoul.ai	/worker/ice-servers?project_id=27fcb93a-7693-486d-b969-a9d96f799f91&session_id=cdceb761-017f-4cb3-b84b-516f41c49201	229		application/json	firefox:46952			
+15	200	HTTP	Tunnel to	ingest.prod.verisoul.ai:443	0			firefox:46952			
+16	200	HTTP	Tunnel to	net.prod.verisoul.ai:443	0			firefox:46952			
+17	200	HTTPS	api.rudderstack.com	/sourceConfig/?p=cdn&v=3.24.2&build=modern&writeKey=2jfO1dc5oYR9MQnInafcKZ70EoB&lockIntegrationsVersion=true&lockPluginsVersion=true	560		application/json; charset=utf-8	firefox:46952			
+18	101	HTTPS	ingest.prod.verisoul.ai	/ws	0			firefox:46952			
+19	200	HTTP	Tunnel to	turn.cloudflare.com:3478	0			firefox:46952			
+20	200	HTTP	Tunnel to	turn.cloudflare.com:5349	0			firefox:46952			
+21	200	HTTP	Tunnel to	turn.cloudflare.com:3478	0			firefox:46952			
+22	200	HTTP	Tunnel to	turn.cloudflare.com:5349	0			firefox:46952			
+23	200	HTTP	Tunnel to	turn.cloudflare.com:3478	0			firefox:46952			
+24	200	HTTP	Tunnel to	js.hs-scripts.com:443	0			firefox:46952			
+25	200	HTTP	Tunnel to	dx.mountain.com:443	0			firefox:46952			
+26	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins.js	0	max-age=3600		firefox:46952			
+27	200	HTTP	Tunnel to	turn.cloudflare.com:5349	0			firefox:46952			
+28	200	HTTP	Tunnel to	turn.cloudflare.com:3478	0			firefox:46952			
+29	200	HTTP	Tunnel to	turn.cloudflare.com:5349	0			firefox:46952			
+30	200	HTTP	Tunnel to	turn.cloudflare.com:3478	0			firefox:46952			
+31	200	HTTP	Tunnel to	turn.cloudflare.com:5349	0			firefox:46952			
+32	200	HTTP	Tunnel to	turn.cloudflare.com:3478	0			firefox:46952			
+33	200	HTTP	Tunnel to	turn.cloudflare.com:3478	0			firefox:46952			
+34	200	HTTP	Tunnel to	turn.cloudflare.com:5349	0			firefox:46952			
+35	200	HTTP	Tunnel to	turn.cloudflare.com:3478	0			firefox:46952			
+36	200	HTTP	Tunnel to	turn.cloudflare.com:3478	0			firefox:46952			
+37	200	HTTP	Tunnel to	turn.cloudflare.com:3478	0			firefox:46952			
+38	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins-remote-ExternalAnonymousId.min.js	0	max-age=3600		firefox:46952			
+39	200	HTTP	Tunnel to	app.warp.dev:443	0			firefox:46952			
+40	200	HTTP	Tunnel to	app.warp.dev:443	0			firefox:46952			
+41	200	HTTP	Tunnel to	app.warp.dev:443	0			firefox:46952			
+42	200	HTTP	Tunnel to	app.warp.dev:443	0			firefox:46952			
+43	101	HTTPS	net.prod.verisoul.ai	/ws	0			firefox:46952			
+44	200	HTTPS	dx.mountain.com	/spx?shaid=46842&tdr=&plh=https%3A%2F%2Fapp.warp.dev%2Flogin%3Fredirect_to%3D%2Fteams_discovery&cb=33828383274426430	6,390	private, no-store; Expires: Thu, 01 Jan 1970 00:00:00 GMT	application/javascript;charset=utf-8	firefox:46952			
+45	200	HTTPS	js.hs-scripts.com	/41605963.js	661	public, max-age=90; Expires: Mon, 06 Oct 2025 11:08:02 GMT	application/javascript;charset=utf-8	firefox:46952			
+46	200	HTTP	Tunnel to	turn.cloudflare.com:5349	0			firefox:46952			
+47	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins-common.min.js	0	max-age=3600		firefox:46952			
+48	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins-remote-GoogleLinker.min.js	0	max-age=3600		firefox:46952			
+49	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins-remote-StorageEncryption.min.js	0	max-age=3600		firefox:46952			
+50	200	HTTP	Tunnel to	turn.cloudflare.com:5349	0			firefox:46952			
+51	200	HTTP	Tunnel to	turn.cloudflare.com:5349	0			firefox:46952			
+52	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins-remote-XhrQueue.min.js	0	max-age=3600		firefox:46952			
+53	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins-remote-StorageMigrator.min.js	0	max-age=3600		firefox:46952			
+54	200	HTTP	Tunnel to	turn.cloudflare.com:5349	0			firefox:46952			
+55	200	HTTP	Tunnel to	net1.prod.verisoul.ai:443	0			firefox:46952			
+56	204	HTTPS	www.google-analytics.com	/g/collect?v=2&tid=G-5NBFZJQ82M&gtm=45je5a11v887239805za200zd887239805&_p=1759746630133&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1654669252.1759719224&ul=zh-cn&sr=1280x720&frm=0&pscdl=noapi&_eu=AAAAAAQ&_s=5&tag_exp=101509157~103116026~103200004~103233427~104527906~104528501~104684208~104684211~104948813~115480709~115616985~115834636~115834638&sid=1759748785&sct=3&seg=1&dl=https%3A%2F%2Fapp.warp.dev%2Flogin%3Fredirect_to%3D%2Fteams_discovery&dr=https%3A%2F%2Fapp.warp.dev%2Fteams_discovery&dt=Warp&en=user_engagement&_et=2760&tfd=2162638	0	no-cache, no-store, must-revalidate; Expires: Fri, 01 Jan 1990 00:00:00 GMT	text/plain	firefox:46952			
+57	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins-legacyEncryptionUtils.min.js	0	max-age=3600		firefox:46952			
+58	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins-RetryQueue.min.js	0	max-age=3600		firefox:46952			
+59	204	HTTPS	net1.prod.verisoul.ai	/tcp	0			firefox:46952			
+60	200	HTTP	Tunnel to	44.212.189.233:443	0			firefox:46952			
+61	200	HTTPS	app.warp.dev	/_rs/api/v1/page	2		text/plain; charset=utf-8	firefox:46952			
+62	200	HTTPS	net1.prod.verisoul.ai	/tcp	15		application/json; charset=utf-8	firefox:46952			
+63	200	HTTP	Tunnel to	js.hscollectedforms.net:443	0			firefox:46952			
+64	200	HTTP	Tunnel to	js.hs-analytics.net:443	0			firefox:46952			
+65	200	HTTP	Tunnel to	js.hs-banner.com:443	0			firefox:46952			
+66	304	HTTPS	js.hscollectedforms.net	/collectedforms.js	0	s-maxage=600, max-age=300		firefox:46952			
+67	304	HTTPS	js.hs-banner.com	/v2/41605963/banner.js	0	max-age=300; Expires: Mon, 06 Oct 2025 11:07:46 GMT		firefox:46952			
+68	200	HTTPS	js.hs-analytics.net	/analytics/1759748700000/41605963.js	27,511	max-age=300; Expires: Mon, 06 Oct 2025 11:11:12 GMT	text/javascript	firefox:46952			
+69	200	HTTP	Tunnel to	forms.hscollectedforms.net:443	0			firefox:46952			
+70	200	HTTPS	forms.hscollectedforms.net	/collected-forms/v1/config/json?portalId=41605963&utk=119be2bdfa3cb6c16a08734666072e8e	131	max-age=0	application/json;charset=utf-8	firefox:46952			
+71	200	HTTPS	44.212.189.233	/is?cb=1759748793060	32		text/plain;charset=utf-8	firefox:46952			
+72	200	HTTPS	track.hubspot.com	/__ptq.gif?k=1&sd=1280x720&cd=24-bit&cs=UTF-8&ln=zh-cn&bfp=2398759150&v=1.1&a=41605963&po=%2Flogin&qo=false&opo=%2Flogin&pu=https%3A%2F%2Fapp.warp.dev%2Flogin%3Fredirect_to%3D%2Fteams_discovery&t=Warp&cts=1759748793574&vi=119be2bdfa3cb6c16a08734666072e8e&nc=false&u=15213161.119be2bdfa3cb6c16a08734666072e8e.1759719154577.1759746624746.1759748793573.4&b=15213161.1.1759748793573&cc=15	45	no-cache, no-store, no-transform	image/gif	firefox:46952			
+73	200	HTTPS	forms.hsforms.com	/embed/v3/counters.gif?key=collected-forms-embed-js-form-bind&count=1	35	max-age=0, no-cache, no-store	image/gif	firefox:46952			
+74	200	HTTP	Tunnel to	track.hubspot.com:443	0						
+75	200	HTTP	Tunnel to	forms.hsforms.com:443	0						
+76	200	HTTP	Tunnel to	px.mountain.com:443	0			firefox:46952			
+77	200	HTTPS	px.mountain.com	/st?ga_tracking_id=G-0000000&ga_client_id=1654669252.1759719224&shpt=Warp&dcm_cid=1654669252.1759719224&available_ga=%5B%7B%22id%22%3A%22G-5NBFZJQ82M%22%2C%22sess_id%22%3A%221759748785%22%7D%5D&ga_info=%7B%22status%22%3A%22OK%22%2C%22available_ga%22%3A%5B%7B%22id%22%3A%22G-5NBFZJQ82M%22%2C%22sess_id%22%3A%221759748785%22%7D%5D%2C%22hardcoded_ga%22%3A%22G-0000000%22%2C%22ga_tracking_id%22%3A%22G-0000000%22%2C%22ga_client_id%22%3A%221654669252.1759719224%22%2C%22shpt%22%3A%22Warp%22%2C%22dcm_cid%22%3A%221654669252.1759719224%22%2C%22mntnis%22%3A%22Ob%2BaPwZ9K%2F3OgG%2B%2BnEnEuNjHFTeJ0ClZ%22%2C%22execution_workflow%22%3A%7B%22iteration%22%3A6%2C%22getClientIdByCookie%22%3A%22OK%22%2C%22shpt%22%3A%22OK%22%2C%22dcm_cid%22%3A%22OK%22%7D%7D&hardcoded_ga=G-0000000&meta_tag_data=%5B%7B%22description.content%22%3A%22Warp%20is%20an%20AI%20agent%20platform%20that%20lets%20you%20run%20multiple%20agents%20in%20parallel%20to%20complete%20any%20development%20task.%22%7D%5D&shaid=46842&plh=https%3A%2F%2Fapp.warp.dev%2Flogin%3Fredirect_to%3D%2Fteams_discovery&cb=33828383274426430&hc_ga_tr_id=G-0000000&shadditional=googletagmanager%3Dtrue%2Cga4%3Dtrue	1,084		application/javascript;charset=utf-8	firefox:46952			
+78	200	HTTPS	px.mountain.com	/st?ga_tracking_id=G-0000000&ga_client_id=1654669252.1759719224&shpt=Warp&dcm_cid=1654669252.1759719224&available_ga=%5B%7B%22id%22%3A%22G-5NBFZJQ82M%22%2C%22sess_id%22%3A%221759748785%22%7D%5D&ga_info=%7B%22status%22%3A%22OK%22%2C%22available_ga%22%3A%5B%7B%22id%22%3A%22G-5NBFZJQ82M%22%2C%22sess_id%22%3A%221759748785%22%7D%5D%2C%22hardcoded_ga%22%3A%22G-0000000%22%2C%22ga_tracking_id%22%3A%22G-0000000%22%2C%22ga_client_id%22%3A%221654669252.1759719224%22%2C%22shpt%22%3A%22Warp%22%2C%22dcm_cid%22%3A%221654669252.1759719224%22%2C%22mntnis%22%3A%22Ob%2BaPwZ9K%2F3OgG%2B%2BnEnEuNjHFTeJ0ClZ%22%2C%22execution_workflow%22%3A%7B%22iteration%22%3A6%2C%22getClientIdByCookie%22%3A%22OK%22%2C%22shpt%22%3A%22OK%22%2C%22dcm_cid%22%3A%22OK%22%7D%7D&hardcoded_ga=G-0000000&meta_tag_data=%5B%7B%22description.content%22%3A%22Warp%20is%20an%20AI%20agent%20platform%20that%20lets%20you%20run%20multiple%20agents%20in%20parallel%20to%20complete%20any%20development%20task.%22%7D%5D&shaid=46842&plh=https%3A%2F%2Fapp.warp.dev%2Flogin%3Fredirect_to%3D%2Fteams_discovery&hc_ga_tr_id=G-0000000&shadditional=googletagmanager%3Dtrue%2Cga4%3Dtrue&cb=175974879444842&shguid=4131151b-a758-3777-a3ec-b31943e30bc2&shgts=1759719151367	564		application/javascript;charset=utf-8	firefox:46952			
+79	204	HTTPS	www.google-analytics.com	/g/collect?v=2&tid=G-5NBFZJQ82M&gtm=45je5a11v887239805za200zd887239805&_p=1759748792375&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1654669252.1759719224&ul=zh-cn&sr=1280x720&frm=0&pscdl=noapi&_eu=AAAAAAQ&tag_exp=101509157~103116026~103200004~103233427~104527907~104528500~104684208~104684211~104948813~115480709~115834636~115834638&sid=1759748785&sct=3&seg=1&dl=https%3A%2F%2Fapp.warp.dev%2Flogin%3Fredirect_to%3D%2Fteams_discovery&dt=Warp&_s=1&tfd=7513	0	no-cache, no-store, must-revalidate; Expires: Fri, 01 Jan 1990 00:00:00 GMT	text/plain	firefox:46952			
+80	204	HTTPS	ingest.prod.verisoul.ai	/webrtc-sdp	0			firefox:46952			
+81	201	HTTPS	ingest.prod.verisoul.ai	/webrtc-sdp	15		application/json; charset=utf-8	firefox:46952			
+82	200	HTTPS	track.hubspot.com	/__ptc.gif?_hs_tag_name=BUTTON&_hs_element_id=&_hs_element_class=modal-container-button-full-width+modal-container-button--primary&_hs_element_text=Continue&_hs_element_visible=true&_hs_link_href=&_hs_parent_module_id=&_hs_viewport_width=1280&_hs_viewport_height=607&_hs_document_width=1280&_hs_document_height=702&_hs_screen_width=1280&_hs_screen_height=720&_hs_scroll_x_coordinate=&_hs_scroll_y_coordinate=&_hs_mouse_x_coordinate=638&_hs_mouse_y_coordinate=330&_hs_offset_x=165&_hs_offset_y=12&_hs_key_ctrl=&_hs_key_shift=&_hs_key_alt=&_hs_key_meta=&_hs_touch_screen=&_hs_selector=div%23root+%3E+div.min-h-screen.bg-background+%3E+div+%3E+div.background+%3E+div.background-inner+%3E+div.modal-container+%3E+div.modal-container-contents.font-main+%3E+div.modal-container-body+%3E+div.auth-form+%3E+form.auth-form-email-form+%3E+button.modal-container-button-full-width.modal-container-button--primary&_hs_is_navigation=&sd=1280x720&cd=24-bit&cs=UTF-8&ln=zh-cn&bfp=2398759150&v=1.1&a=41605963&po=%2Flogin&qo=false&opo=%2Flogin&pu=https%3A%2F%2Fapp.warp.dev%2Flogin%3Fredirect_to%3D%2Fteams_discovery&t=Warp&cts=1759748810735&vi=119be2bdfa3cb6c16a08734666072e8e&nc=false&u=15213161.119be2bdfa3cb6c16a08734666072e8e.1759719154577.1759746624746.1759748793573.4&b=15213161.1.1759748793573&cc=15	45	no-cache, no-store, no-transform	image/gif	firefox:46952			
+83	200	HTTPS	forms.hsforms.com	/embed/v3/counters.gif?key=collected-forms-embed-js-submit-event&count=1	35	max-age=0, no-cache, no-store	image/gif	firefox:46952			
+84	200	HTTP	Tunnel to	identitytoolkit.googleapis.com:443	0			firefox:46952			
+85	200	HTTP	Tunnel to	forms.hsforms.com:443	0			firefox:46952			
+86	200	HTTPS	forms.hsforms.com	/embed/v3/counters.gif?key=collected-forms-embed-js-submit-schedule-event&count=1	35	max-age=0, no-cache, no-store	image/gif	firefox:46952			
+87	200	HTTPS	identitytoolkit.googleapis.com	/v1/accounts:sendOobCode?key=AIzaSyBdy3O3S9hrdayLJxJ7mriBR4qgUaUygAs	0		text/html	firefox:46952			
+88	200	HTTP	Tunnel to	identitytoolkit.googleapis.com:443	0			firefox:46952			
+89	200	HTTPS	identitytoolkit.googleapis.com	/v1/accounts:sendOobCode?key=AIzaSyBdy3O3S9hrdayLJxJ7mriBR4qgUaUygAs	213	no-cache, no-store, max-age=0, must-revalidate; Expires: Mon, 01 Jan 1990 00:00:00 GMT	application/json; charset=UTF-8	firefox:46952			
+90	200	HTTPS	app.warp.dev	/static/media/check.svg	640		image/svg+xml	firefox:46952			
+91	200	HTTPS	forms.hscollectedforms.net	/collected-forms/submit/form	13	max-age=0	text/plain; charset=utf-8	firefox:46952			
+92	204	HTTPS	forms.hscollectedforms.net	/collected-forms/submit/form	0	max-age=0		firefox:46952			
+93	200	HTTPS	incoming.telemetry.mozilla.org	/submit/firefox-desktop/top-sites/1/992c75f0-951e-465d-b1e2-e7194095d796	220		text/plain; charset=utf-8	firefox:46952			
+94	200	HTTP	Tunnel to	incoming.telemetry.mozilla.org:443	0						
+95	200	HTTPS	incoming.telemetry.mozilla.org	/submit/firefox-desktop/top-sites/1/6d4a0e17-8c79-42dc-97ca-7e3c385f07c7	243		text/plain; charset=utf-8	firefox:46952			
+96	200	HTTP	Tunnel to	astral-field-294621.firebaseapp.com:443	0			firefox:46952			
+97	200	HTTPS	astral-field-294621.firebaseapp.com	/__/auth/action?apiKey=AIzaSyBdy3O3S9hrdayLJxJ7mriBR4qgUaUygAs&mode=signIn&oobCode=MN_qkUh36hDg7nBEEICQs0VuZf6fPZnln65PteiFzbEAAAGZuTPnlw&continueUrl=https://app.warp.dev/login?redirect_to%3D/teams_discovery&lang=en	264	max-age=1800	text/html; charset=utf-8	firefox:46952			
+98	200	HTTPS	astral-field-294621.firebaseapp.com	/__/auth/experiments.js	310	max-age=1800	text/javascript; charset=utf-8	firefox:46952			
+99	200	HTTP	Tunnel to	astral-field-294621.firebaseapp.com:443	667			firefox:46952			
+100	200	HTTPS	incoming.telemetry.mozilla.org	/submit/firefox-desktop/newtab/1/a2a1afaf-7420-431c-bba6-68e17c5db99f	118		text/plain; charset=utf-8	firefox:46952			
+101	200	HTTPS	astral-field-294621.firebaseapp.com	/__/auth/action.js	126,859	max-age=1800	text/javascript; charset=utf-8	firefox:46952			
+102	404	HTTPS	astral-field-294621.firebaseapp.com	/favicon.ico	21,265	max-age=0	text/html; charset=utf-8	firefox:46952			
+103	200	HTTP	Tunnel to	ads-img.mozilla.org:443	0			firefox:46952			
+104	200	HTTP	Tunnel to	fonts.googleapis.com:443	0			firefox:46952			
+105	404	HTTPS	astral-field-294621.firebaseapp.com	/__/firebase/init.json	21,265	max-age=0	text/html; charset=utf-8	firefox:46952			
+106	200	HTTP	Tunnel to	fonts.gstatic.com:443	0			firefox:46952			
+107	304	HTTPS	ads-img.mozilla.org	/v1/images?image_data=CnAKbmh0dHBzOi8vYW1wLWFzc2V0LjQ1dHUxYzAuY29tL2Fzc2V0cy8xNTEwLzkxMDQ3YjljZjc2Zjc2ODg2NDU0YTkyMjU2MjE2OWY1NjFjNWZjNmVjMmYwNTIyODY3ZmFmOTA2YWNjODNiYTUuanBnEiBK_o14qwRVyli0nNF97wJnXbBPH2oC-VwNbl_VD00mrQ	0	public,max-age=3600		firefox:46952			
+108	200	HTTP	Tunnel to	www.googleapis.com:443	0			firefox:46952			
+109	200	HTTPS	incoming.telemetry.mozilla.org	/submit/firefox-desktop/messaging-system/1/f0302aae-e30b-4936-b02d-c751481b8f6d	242		text/plain; charset=utf-8	firefox:46952			
+110	200	HTTPS	www.googleapis.com	/identitytoolkit/v3/relyingparty/getProjectConfig?key=AIzaSyBdy3O3S9hrdayLJxJ7mriBR4qgUaUygAs&cb=1759748839385	0		text/html	firefox:46952			
+111	200	HTTP	Tunnel to	www.googleapis.com:443	0			firefox:46952			
+112	200	HTTPS	www.googleapis.com	/identitytoolkit/v3/relyingparty/getProjectConfig?key=AIzaSyBdy3O3S9hrdayLJxJ7mriBR4qgUaUygAs&cb=1759748839385	408	no-cache, no-store, max-age=0, must-revalidate; Expires: Mon, 01 Jan 1990 00:00:00 GMT	application/json; charset=UTF-8	firefox:46952			
+113	200	HTTPS	app.warp.dev	/login?redirect_to=/teams_discovery&apiKey=AIzaSyBdy3O3S9hrdayLJxJ7mriBR4qgUaUygAs&oobCode=MN_qkUh36hDg7nBEEICQs0VuZf6fPZnln65PteiFzbEAAAGZuTPnlw&mode=signIn&lang=en	7,022		text/html; charset=utf-8	firefox:46952			
+114	200	HTTPS	app.warp.dev	/_rs/cdn/v3/modern/rsa.min.js	33,028	no-store	application/javascript	firefox:46952			
+115	200	HTTPS	v.warp.dev	/prod/bundle.js	130,130	public,max-age=300,s-maxage=31536000,immutable	text/javascript	firefox:46952			
+116	200	HTTPS	js.hs-scripts.com	/41605963.js	654	public, max-age=90; Expires: Mon, 06 Oct 2025 11:08:50 GMT	application/javascript;charset=utf-8	firefox:46952			
+117	200	HTTPS	dx.mountain.com	/spx?shaid=46842&tdr=https%3A%2F%2Fastral-field-294621.firebaseapp.com%2F&plh=https%3A%2F%2Fapp.warp.dev%2Flogin%3Fredirect_to%3D%2Fteams_discovery%26apiKey%3DAIzaSyBdy3O3S9hrdayLJxJ7mriBR4qgUaUygAs%26oobCode%3DMN_qkUh36hDg7nBEEICQs0VuZf6fPZnln65PteiFzbEAAAGZuTPnlw%26mode%3DsignIn%26lang%3Den&cb=26811167356648736	6,665	private, no-store; Expires: Thu, 01 Jan 1970 00:00:00 GMT	application/javascript;charset=utf-8	firefox:46952			
+118	200	HTTPS	api.rudderstack.com	/sourceConfig/?p=cdn&v=3.24.2&build=modern&writeKey=2jfO1dc5oYR9MQnInafcKZ70EoB&lockIntegrationsVersion=true&lockPluginsVersion=true	560		application/json; charset=utf-8	firefox:46952			
+119	200	HTTP	Tunnel to	ingest.prod.verisoul.ai:443	0			firefox:46952			
+120	200	HTTP	Tunnel to	net.prod.verisoul.ai:443	0			firefox:46952			
+121	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins.js	0	max-age=3600		firefox:46952			
+122	101	HTTPS	net.prod.verisoul.ai	/ws	0			firefox:46952			
+123	101	HTTPS	ingest.prod.verisoul.ai	/ws	0			firefox:46952			
+124	200	HTTPS	identitytoolkit.googleapis.com	/v1/accounts:signInWithEmailLink?key=AIzaSyBdy3O3S9hrdayLJxJ7mriBR4qgUaUygAs	0		text/html	firefox:46952			
+125	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins-remote-ExternalAnonymousId.min.js	0	max-age=3600		firefox:46952			
+126	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins-remote-GoogleLinker.min.js	0	max-age=3600		firefox:46952			
+127	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins-remote-StorageEncryption.min.js	0	max-age=3600		firefox:46952			
+128	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins-remote-StorageMigrator.min.js	0	max-age=3600		firefox:46952			
+129	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins-remote-XhrQueue.min.js	0	max-age=3600		firefox:46952			
+130	200	HTTP	Tunnel to	net1.prod.verisoul.ai:443	0			firefox:46952			
+131	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins-common.min.js	0	max-age=3600		firefox:46952			
+132	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins-legacyEncryptionUtils.min.js	0	max-age=3600		firefox:46952			
+133	304	HTTPS	app.warp.dev	/_rs/cdn/3.24.2/modern/plugins/rsa-plugins-RetryQueue.min.js	0	max-age=3600		firefox:46952			
+134	200	HTTP	Tunnel to	44.238.122.172:443	0			firefox:46952			
+135	200	HTTPS	app.warp.dev	/_rs/api/v1/page	2		text/plain; charset=utf-8	firefox:46952			
+136	204	HTTPS	net1.prod.verisoul.ai	/tcp	0			firefox:46952			
+137	200	HTTPS	identitytoolkit.googleapis.com	/v1/accounts:signInWithEmailLink?key=AIzaSyBdy3O3S9hrdayLJxJ7mriBR4qgUaUygAs	1,119	no-cache, no-store, max-age=0, must-revalidate; Expires: Mon, 01 Jan 1990 00:00:00 GMT	application/json; charset=UTF-8	firefox:46952			
+138	200	HTTPS	net1.prod.verisoul.ai	/tcp	15		application/json; charset=utf-8	firefox:46952			
+139	204	HTTPS	www.google-analytics.com	/g/collect?v=2&tid=G-5NBFZJQ82M&gtm=45je5a11v887239805za200zd887239805&_p=1759748840631&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1654669252.1759719224&ul=zh-cn&sr=1280x720&frm=0&pscdl=noapi&_eu=AAAAAAQ&tag_exp=101509157~103116026~103200004~103233427~104527907~104528501~104684208~104684211~104948813~115480710~115616986~115834636~115834638&sid=1759748785&sct=3&seg=1&dl=https%3A%2F%2Fapp.warp.dev%2Flogin%3Fredirect_to%3D%2Fteams_discovery%26apiKey%3DAIzaSyBdy3O3S9hrdayLJxJ7mriBR4qgUaUygAs%26oobCode%3DMN_qkUh36hDg7nBEEICQs0VuZf6fPZnln65PteiFzbEAAAGZuTPnlw%26mode%3DsignIn%26lang%3Den&dr=https%3A%2F%2Fastral-field-294621.firebaseapp.com%2F&dt=Warp&_s=1&tfd=545	0	no-cache, no-store, must-revalidate; Expires: Fri, 01 Jan 1990 00:00:00 GMT	text/plain	firefox:46952			
+140	200	HTTPS	forms.hscollectedforms.net	/collected-forms/v1/config/json?portalId=41605963&utk=119be2bdfa3cb6c16a08734666072e8e	131	max-age=0	application/json;charset=utf-8	firefox:46952			
+141	200	HTTPS	44.238.122.172	/is?cb=1759748840962	32		text/plain;charset=utf-8	firefox:46952			
+142	200	HTTPS	identitytoolkit.googleapis.com	/v1/accounts:lookup?key=AIzaSyBdy3O3S9hrdayLJxJ7mriBR4qgUaUygAs	463	no-cache, no-store, max-age=0, must-revalidate; Expires: Mon, 01 Jan 1990 00:00:00 GMT	application/json; charset=UTF-8	firefox:46952			
+143	200	HTTPS	track.hubspot.com	/__ptq.gif?k=1&sd=1280x720&cd=24-bit&cs=UTF-8&ln=zh-cn&bfp=2398759150&v=1.1&a=41605963&po=%2Flogin&r=https%3A%2F%2Fastral-field-294621.firebaseapp.com%2F&pu=https%3A%2F%2Fapp.warp.dev%2Flogin%3Fredirect_to%3D%2Fteams_discovery%26apiKey%3DAIzaSyBdy3O3S9hrdayLJxJ7mriBR4qgUaUygAs%26oobCode%3DMN_qkUh36hDg7nBEEICQs0VuZf6fPZnln65PteiFzbEAAAGZuTPnlw%26mode%3DsignIn%26lang%3Den&t=Warp&cts=1759748841448&vi=119be2bdfa3cb6c16a08734666072e8e&nc=false&u=15213161.119be2bdfa3cb6c16a08734666072e8e.1759719154577.1759746624746.1759748793573.4&b=15213161.2.1759748793573&cc=15	45	no-cache, no-store, no-transform	image/gif	firefox:46952			
+144	200	HTTPS	track.hubspot.com	/__ptq.gif?k=1&sd=1280x720&cd=24-bit&cs=UTF-8&ln=zh-cn&bfp=2398759150&v=1.1&a=41605963&po=%2Flogin&r=https%3A%2F%2Fastral-field-294621.firebaseapp.com%2F&pu=https%3A%2F%2Fapp.warp.dev%2Flogin%3Fredirect_to%3D%2Fteams_discovery%26apiKey%3DAIzaSyBdy3O3S9hrdayLJxJ7mriBR4qgUaUygAs%26oobCode%3DMN_qkUh36hDg7nBEEICQs0VuZf6fPZnln65PteiFzbEAAAGZuTPnlw%26mode%3DsignIn%26lang%3Den&t=Warp&cts=1759748841449&vi=119be2bdfa3cb6c16a08734666072e8e&nc=false&u=15213161.119be2bdfa3cb6c16a08734666072e8e.1759719154577.1759746624746.1759748793573.4&b=15213161.2.1759748793573&cc=15	45	no-cache, no-store, no-transform	image/gif	firefox:46952			
+145	200	HTTPS	px.mountain.com	/st?ga_tracking_id=G-0000000&ga_client_id=1654669252.1759719224&shpt=Warp&dcm_cid=1654669252.1759719224&available_ga=%5B%7B%22id%22%3A%22G-5NBFZJQ82M%22%2C%22sess_id%22%3A%221759748785%22%7D%5D&ga_info=%7B%22status%22%3A%22OK%22%2C%22available_ga%22%3A%5B%7B%22id%22%3A%22G-5NBFZJQ82M%22%2C%22sess_id%22%3A%221759748785%22%7D%5D%2C%22hardcoded_ga%22%3A%22G-0000000%22%2C%22ga_tracking_id%22%3A%22G-0000000%22%2C%22ga_client_id%22%3A%221654669252.1759719224%22%2C%22shpt%22%3A%22Warp%22%2C%22dcm_cid%22%3A%221654669252.1759719224%22%2C%22mntnis%22%3A%22zlUL%2BuHl5D97bovdCP9YsHPUbSs4WPJY%22%2C%22execution_workflow%22%3A%7B%22iteration%22%3A5%2C%22getClientIdByCookie%22%3A%22OK%22%2C%22shpt%22%3A%22OK%22%2C%22dcm_cid%22%3A%22OK%22%7D%7D&hardcoded_ga=G-0000000&meta_tag_data=%5B%7B%22description.content%22%3A%22Warp%20is%20an%20AI%20agent%20platform%20that%20lets%20you%20run%20multiple%20agents%20in%20parallel%20to%20complete%20any%20development%20task.%22%7D%5D&shaid=46842&tdr=https%3A%2F%2Fastral-field-294621.firebaseapp.com%2F&plh=https%3A%2F%2Fapp.warp.dev%2Flogin%3Fredirect_to%3D%2Fteams_discovery%26apiKey%3DAIzaSyBdy3O3S9hrdayLJxJ7mriBR4qgUaUygAs%26oobCode%3DMN_qkUh36hDg7nBEEICQs0VuZf6fPZnln65PteiFzbEAAAGZuTPnlw%26mode%3DsignIn%26lang%3Den&cb=26811167356648736&hc_ga_tr_id=G-0000000&shadditional=googletagmanager%3Dtrue%2Cga4%3Dtrue	514		application/javascript;charset=utf-8	firefox:46952			
+146	200	HTTP	Tunnel to	track.hubspot.com:443	0						
+147	200	HTTPS	app.warp.dev	/graphql/v2?op=GetOrCreateUser	1,550		application/json	firefox:46952			
+148	200	HTTPS	app.warp.dev	/graphql/v2?op=GetOrCreateUser	1,550		application/json	firefox:46952			
+149	200	HTTPS	forms.hsforms.com	/embed/v3/counters.gif?key=collected-forms-embed-js-form-bind&count=1	35	max-age=0, no-cache, no-store	image/gif	firefox:46952			
+150	200	HTTPS	app.warp.dev	/_rs/api/v1/identify	2		text/plain; charset=utf-8	firefox:46952			
+151	200	HTTPS	app.warp.dev	/graphql/v2?op=GetUserSettings	90		application/json	firefox:46952			
+152	200	HTTPS	app.warp.dev	/_rs/api/v1/identify	2		text/plain; charset=utf-8	firefox:46952			
+153	200	HTTPS	track.hubspot.com	/__ptq.gif?k=1&sd=1280x720&cd=24-bit&cs=UTF-8&ln=zh-cn&bfp=2398759150&v=1.1&a=41605963&po=%2Fteams_discovery&rpo=%2Flogin&r=https%3A%2F%2Fastral-field-294621.firebaseapp.com%2F&pu=https%3A%2F%2Fapp.warp.dev%2Fteams_discovery&t=Warp&cts=1759748843535&i=email%3D714782405qqq123%25402925.com%26name%3D&vi=119be2bdfa3cb6c16a08734666072e8e&nc=false&u=15213161.119be2bdfa3cb6c16a08734666072e8e.1759719154577.1759746624746.1759748793573.4&b=15213161.2.1759748793573&cc=15	45	no-cache, no-store, no-transform	image/gif	firefox:46952			
+154	204	HTTPS	www.google-analytics.com	/g/collect?v=2&tid=G-5NBFZJQ82M&gtm=45je5a11v887239805za200zd887239805&_p=1759748840631&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1654669252.1759719224&ul=zh-cn&sr=1280x720&frm=0&pscdl=noapi&_eu=AEAAAAQ&_s=2&tag_exp=101509157~103116026~103200004~103233427~104527907~104528501~104684208~104684211~104948813~115480710~115616986~115834636~115834638&sid=1759748785&sct=3&seg=1&dl=https%3A%2F%2Fapp.warp.dev%2Flogin%3Fredirect_to%3D%2Fteams_discovery%26apiKey%3DAIzaSyBdy3O3S9hrdayLJxJ7mriBR4qgUaUygAs%26oobCode%3DMN_qkUh36hDg7nBEEICQs0VuZf6fPZnln65PteiFzbEAAAGZuTPnlw%26mode%3DsignIn%26lang%3Den&dr=https%3A%2F%2Fastral-field-294621.firebaseapp.com%2F&dt=Warp&en=scroll&epn.percent_scrolled=90&_et=21&tfd=3319	0	no-cache, no-store, must-revalidate; Expires: Fri, 01 Jan 1990 00:00:00 GMT	text/plain	firefox:46952			
+155	204	HTTPS	www.google-analytics.com	/g/collect?v=2&tid=G-5NBFZJQ82M&gtm=45je5a11v887239805za200zd887239805&_p=1759748840631&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1654669252.1759719224&ul=zh-cn&sr=1280x720&frm=0&pscdl=noapi&_eu=AAAAAAQ&_s=3&tag_exp=101509157~103116026~103200004~103233427~104527907~104528501~104684208~104684211~104948813~115480710~115616986~115834636~115834638&dp=%2Fteams_discovery&sid=1759748785&sct=3&seg=1&dl=https%3A%2F%2Fapp.warp.dev%2Fteams_discovery&dr=https%3A%2F%2Fastral-field-294621.firebaseapp.com%2F&dt=Warp&en=page_view&_ee=1&_et=2771&tfd=4356	0	no-cache, no-store, must-revalidate; Expires: Fri, 01 Jan 1990 00:00:00 GMT	text/plain	firefox:46952			
+156	200	HTTPS	app.warp.dev	/graphql/v2?op=GetOrCreateUser	1,550		application/json	firefox:46952			
+157	200	HTTPS	app.warp.dev	/_rs/api/v1/identify	2		text/plain; charset=utf-8	firefox:46952			
+158	200	HTTPS	app.warp.dev	/graphql/v2?op=GetUserSettings	90		application/json	firefox:46952			
+159	200	HTTPS	track.hubspot.com	/__ptq.gif?k=1&sd=1280x720&cd=24-bit&cs=UTF-8&ln=zh-cn&bfp=2398759150&v=1.1&a=41605963&po=%2Fteams_discovery&qo=false&opo=%2Fteams_discovery&rpo=%2Flogin&pu=https%3A%2F%2Fapp.warp.dev%2Fteams_discovery&t=Warp&cts=1759748847579&i=email%3D714782405qqq123%25402925.com%26name%3D&vi=119be2bdfa3cb6c16a08734666072e8e&nc=false&u=15213161.119be2bdfa3cb6c16a08734666072e8e.1759719154577.1759746624746.1759748793573.4&b=15213161.2.1759748793573&cc=15	45	no-cache, no-store, no-transform	image/gif	firefox:46952			
+160	204	HTTPS	www.google-analytics.com	/g/collect?v=2&tid=G-5NBFZJQ82M&gtm=45je5a11v887239805za200zd887239805&_p=1759748792375&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1654669252.1759719224&ul=zh-cn&sr=1280x720&frm=0&pscdl=noapi&_eu=AAAAAAQ&_s=2&tag_exp=101509157~103116026~103200004~103233427~104527907~104528500~104684208~104684211~104948813~115480709~115834636~115834638&dp=%2Fteams_discovery&sid=1759748785&sct=3&seg=1&dl=https%3A%2F%2Fapp.warp.dev%2Fteams_discovery&dt=Warp&en=page_view&_ee=1&_et=8565&tfd=58329	0	no-cache, no-store, must-revalidate; Expires: Fri, 01 Jan 1990 00:00:00 GMT	text/plain	firefox:46952			
+161	204	HTTPS	www.google-analytics.com	/g/collect?v=2&tid=G-5NBFZJQ82M&gtm=45je5a11v887239805za200zd887239805&_p=1759748840631&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1654669252.1759719224&ul=zh-cn&sr=1280x720&frm=0&pscdl=noapi&_eu=AEAAAAQ&_s=4&tag_exp=101509157~103116026~103200004~103233427~104527907~104528501~104684208~104684211~104948813~115480710~115616986~115834636~115834638&dl=https%3A%2F%2Fapp.warp.dev%2Fteams_discovery&dr=https%3A%2F%2Fapp.warp.dev%2Flogin%3Fredirect_to%3D%2Fteams_discovery%26apiKey%3DAIzaSyBdy3O3S9hrdayLJxJ7mriBR4qgUaUygAs%26oobCode%3DMN_qkUh36hDg7nBEEICQs0VuZf6fPZnln65PteiFzbEAAAGZuTPnlw%26mode%3DsignIn%26lang%3Den&sid=1759748785&sct=3&seg=1&dt=Warp&en=page_view&_et=1035&tfd=10036	0	no-cache, no-store, must-revalidate; Expires: Fri, 01 Jan 1990 00:00:00 GMT	text/plain	firefox:46952			
+162	200	HTTP	Tunnel to	net.prod.verisoul.ai:443	0			firefox:46952			
+163	101	HTTPS	net.prod.verisoul.ai	/ws	0			firefox:46952			
+164	200	HTTP	Tunnel to	net1.prod.verisoul.ai:443	0			firefox:46952			
+165	204	HTTPS	net1.prod.verisoul.ai	/tcp	0			firefox:46952			
+166	200	HTTP	Tunnel to	net1.prod.verisoul.ai:443	0			firefox:46952			
+167	200	HTTPS	net1.prod.verisoul.ai	/tcp	15		application/json; charset=utf-8	firefox:46952			

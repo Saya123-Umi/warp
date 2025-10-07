@@ -11,6 +11,7 @@ import json
 import os
 import time
 from pathlib import Path
+from typing import Optional
 import httpx
 import asyncio
 from dotenv import load_dotenv, set_key
@@ -45,6 +46,47 @@ def is_token_expired(token: str, buffer_minutes: int = 5) -> bool:
     current_time = time.time()
     buffer_time = buffer_minutes * 60
     return (expiry_time - current_time) <= buffer_time
+
+
+async def refresh_jwt_with_token(refresh_token: str) -> Optional[str]:
+    """
+    使用指定的Refresh Token刷新JWT
+    
+    Args:
+        refresh_token: Refresh token
+        
+    Returns:
+        新的JWT token或None
+    """
+    try:
+        refresh_url = "https://www.warp.dev/api/auth/refresh_access_token"
+        
+        headers = {
+            "accept": "application/json",
+            "content-type": "application/json",
+            "user-agent": "Mozilla/5.0"
+        }
+        
+        data = {
+            "refresh_token": refresh_token
+        }
+        
+        async with httpx.AsyncClient(trust_env=True) as client:
+            response = await client.post(refresh_url, json=data, headers=headers)
+            
+            if response.status_code == 200:
+                result = response.json()
+                new_jwt = result.get('access_token') or result.get('jwt') or result.get('token')
+                if new_jwt:
+                    logger.info(f"✅ JWT刷新成功")
+                    return new_jwt
+            else:
+                logger.error(f"刷新失败: HTTP {response.status_code}")
+                
+    except Exception as e:
+        logger.error(f"刷新JWT异常: {e}")
+    
+    return None
 
 
 async def refresh_jwt_token() -> dict:

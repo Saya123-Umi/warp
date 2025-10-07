@@ -16,6 +16,7 @@ import socket
 from ..core.logging import logger
 from ..core.protobuf_utils import protobuf_to_dict
 from ..core.auth import get_valid_jwt, acquire_anonymous_access_token
+from ..core.account_manager import refresh_or_switch_account
 from ..config.settings import WARP_URL as CONFIG_WARP_URL
 
 
@@ -60,9 +61,17 @@ def _get_event_type(event_data: dict) -> str:
 
 
 async def send_protobuf_to_warp_api(
-    protobuf_bytes: bytes, show_all_events: bool = True
+    protobuf_bytes: bytes, 
+    show_all_events: bool = True,
+    jwt_token: Optional[str] = None
 ) -> tuple[str, Optional[str], Optional[str]]:
-    """发送protobuf数据到Warp API并获取响应"""
+    """发送protobuf数据到Warp API并获取响应
+    
+    Args:
+        protobuf_bytes: protobuf数据
+        show_all_events: 是否显示所有事件
+        jwt_token: 可选的JWT token，不提供则使用默认的
+    """
     try:
         logger.info(f"发送 {len(protobuf_bytes)} 字节到Warp API")
         logger.info(f"数据包前32字节 (hex): {protobuf_bytes[:32].hex()}")
@@ -86,7 +95,11 @@ async def send_protobuf_to_warp_api(
         async with httpx.AsyncClient(http2=True, timeout=httpx.Timeout(60.0), verify=verify_opt, trust_env=True) as client:
             # 最多尝试两次：第一次失败且为配额429时申请匿名token并重试一次
             for attempt in range(2):
-                jwt = await get_valid_jwt() if attempt == 0 else jwt  # keep existing unless refreshed explicitly
+                # 使用传入的jwt_token或获取默认的
+                if jwt_token:
+                    jwt = jwt_token
+                else:
+                    jwt = await get_valid_jwt() if attempt == 0 else jwt  # keep existing unless refreshed explicitly
                 headers = {
                     "accept": "text/event-stream",
                     "content-type": "application/x-protobuf", 
@@ -102,20 +115,22 @@ async def send_protobuf_to_warp_api(
                         error_text = await response.aread()
                         error_content = error_text.decode('utf-8') if error_text else "No error content"
                         # 检测配额耗尽错误并在第一次失败时尝试申请匿名token
-                        if response.status_code == 429 and attempt == 0 and (
+                        # 如果使用的是传入的jwt_token，不进行重试（并发模式下由外部处理）
+                        if response.status_code == 429 and attempt == 0 and not jwt_token and (
                             ("No remaining quota" in error_content) or ("No AI requests remaining" in error_content)
                         ):
-                            logger.warning("WARP API 返回 429 (配额用尽)。尝试申请匿名token并重试一次…")
+                            logger.warning("WARP API 返回 429 (配额用尽)。尝试切换账号...")
                             try:
-                                new_jwt = await acquire_anonymous_access_token()
-                            except Exception:
+                                new_jwt = await refresh_or_switch_account()
+                            except Exception as e:
+                                logger.error(f"切换账号失败: {e}")
                                 new_jwt = None
                             if new_jwt:
                                 jwt = new_jwt
                                 # 跳出当前响应并进行下一次尝试
                                 continue
                             else:
-                                logger.error("匿名token申请失败，无法重试。")
+                                logger.error("切换账号失败，无法重试。")
                                 logger.error(f"WARP API HTTP ERROR {response.status_code}: {error_content}")
                                 return f"❌ Warp API Error (HTTP {response.status_code}): {error_content}", None, None
                         # 其他错误或第二次失败
@@ -245,8 +260,16 @@ async def send_protobuf_to_warp_api(
         raise
 
 
-async def send_protobuf_to_warp_api_parsed(protobuf_bytes: bytes) -> tuple[str, Optional[str], Optional[str], list]:
-    """发送protobuf数据到Warp API并获取解析后的SSE事件数据"""
+async def send_protobuf_to_warp_api_parsed(
+    protobuf_bytes: bytes,
+    jwt_token: Optional[str] = None
+) -> tuple[str, Optional[str], Optional[str], list]:
+    """发送protobuf数据到Warp API并获取解析后的SSE事件数据
+    
+    Args:
+        protobuf_bytes: protobuf数据
+        jwt_token: 可选的JWT token，不提供则使用默认的
+    """
     try:
         logger.info(f"发送 {len(protobuf_bytes)} 字节到Warp API (解析模式)")
         logger.info(f"数据包前32字节 (hex): {protobuf_bytes[:32].hex()}")
@@ -270,7 +293,11 @@ async def send_protobuf_to_warp_api_parsed(protobuf_bytes: bytes) -> tuple[str, 
         async with httpx.AsyncClient(http2=True, timeout=httpx.Timeout(60.0), verify=verify_opt, trust_env=True) as client:
             # 最多尝试两次：第一次失败且为配额429时申请匿名token并重试一次
             for attempt in range(2):
-                jwt = await get_valid_jwt() if attempt == 0 else jwt  # keep existing unless refreshed explicitly
+                # 使用传入的jwt_token或获取默认的
+                if jwt_token:
+                    jwt = jwt_token
+                else:
+                    jwt = await get_valid_jwt() if attempt == 0 else jwt  # keep existing unless refreshed explicitly
                 headers = {
                     "accept": "text/event-stream",
                     "content-type": "application/x-protobuf", 
@@ -289,17 +316,18 @@ async def send_protobuf_to_warp_api_parsed(protobuf_bytes: bytes) -> tuple[str, 
                         if response.status_code == 429 and attempt == 0 and (
                             ("No remaining quota" in error_content) or ("No AI requests remaining" in error_content)
                         ):
-                            logger.warning("WARP API 返回 429 (配额用尽, 解析模式)。尝试申请匿名token并重试一次…")
+                            logger.warning("WARP API 返回 429 (配额用尽, 解析模式)。尝试切换账号...")
                             try:
-                                new_jwt = await acquire_anonymous_access_token()
-                            except Exception:
+                                new_jwt = await refresh_or_switch_account()
+                            except Exception as e:
+                                logger.error(f"切换账号失败: {e}")
                                 new_jwt = None
                             if new_jwt:
                                 jwt = new_jwt
                                 # 跳出当前响应并进行下一次尝试
                                 continue
                             else:
-                                logger.error("匿名token申请失败，无法重试 (解析模式)。")
+                                logger.error("切换账号失败，无法重试 (解析模式)。")
                                 logger.error(f"WARP API HTTP ERROR (解析模式) {response.status_code}: {error_content}")
                                 return f"❌ Warp API Error (HTTP {response.status_code}): {error_content}", None, None, []
                         # 其他错误或第二次失败

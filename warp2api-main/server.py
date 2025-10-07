@@ -23,11 +23,13 @@ from typing import Any
 
 from warp2protobuf.api.protobuf_routes import app as protobuf_app
 from warp2protobuf.core.logging import logger, set_log_file
+from warp2protobuf.core.fast_mode import optimize_logging
 from warp2protobuf.api.protobuf_routes import EncodeRequest, _encode_smd_inplace
 from warp2protobuf.core.protobuf_utils import dict_to_protobuf_bytes
 from warp2protobuf.core.schema_sanitizer import sanitize_mcp_input_schema_in_packet
 from warp2protobuf.core.auth import acquire_anonymous_access_token
 from warp2protobuf.core.pool_auth import acquire_pool_or_anonymous_token, release_pool_session, get_current_account_info
+from warp2protobuf.core.account_manager import initialize_first_account, get_current_account_info as get_account_info
 from warp2protobuf.config.models import get_all_unique_models
 
 
@@ -502,9 +504,12 @@ def encode_server_message_data(
 
 async def startup_tasks():
     """启动时执行的任务"""
-    logger.info("=" * 60)
+    # 优化日志性能
+    optimize_logging()
+    
+    logger.info("="*60)
     logger.info("Warp Protobuf编解码服务器启动")
-    logger.info("=" * 60)
+    logger.info("="*60)
 
     # 检查protobuf运行时
     try:
@@ -524,21 +529,19 @@ async def startup_tasks():
         if token and not is_token_expired(token):
             logger.info("✅ JWT token有效")
         elif not token:
-            logger.warning("⚠️ 未找到JWT token，尝试获取访问token用于额度初始化…")
+            logger.warning("⚠️ 未找到JWT token，尝试从账号文件初始化...")
             try:
-                # 使用账号池或临时账号
-                new_token = await acquire_pool_or_anonymous_token()
-                if new_token:
-                    # 显示账号信息
-                    account_info = get_current_account_info()
+                # 从账号文件初始化第一个账号
+                if initialize_first_account():
+                    account_info = get_account_info()
                     if account_info:
-                        logger.info(f"✅ 从账号池获取token成功: {account_info['email']}")
+                        logger.info(f"✅ 初始化账号成功: {account_info['email']} (账号#{account_info['index']})")
                     else:
-                        logger.info("✅ 匿名访问token申请成功")
+                        logger.info("✅ 账号初始化成功")
                 else:
-                    logger.warning("⚠️ 访问token申请失败")
+                    logger.error("❌ 没有可用账号！")
             except Exception as e2:
-                logger.warning(f"⚠️ 访问token申请异常: {e2}")
+                logger.warning(f"⚠️ 账号初始化异常: {e2}")
         else:
             logger.warning("⚠️ JWT token无效或已过期，建议运行: uv run refresh_jwt.py")
     except Exception as e:

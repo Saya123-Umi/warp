@@ -13,12 +13,13 @@ from .helpers import _get
 
 async def stream_openai_sse(packet: Dict[str, Any], completion_id: str, created_ts: int, model_id: str) -> AsyncGenerator[str, None]:
     try:
+        # 修复吞字问题：第一个chunk必须包含空content
         first = {
             "id": completion_id,
             "object": "chat.completion.chunk",
             "created": created_ts,
             "model": model_id,
-            "choices": [{"index": 0, "delta": {"role": "assistant"}}],
+            "choices": [{"index": 0, "delta": {"role": "assistant", "content": ""}}],  # 防止吞字
         }
         # 打印转换后的首个 SSE 事件（OpenAI 格式）
         try:

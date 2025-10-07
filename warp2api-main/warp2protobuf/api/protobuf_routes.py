@@ -21,6 +21,7 @@ from ..core.logging import logger
 from ..core.protobuf_utils import protobuf_to_dict, dict_to_protobuf_bytes
 from ..core.auth import get_jwt_token, is_token_expired, refresh_jwt_if_needed, get_valid_jwt
 from ..core.pool_auth import acquire_pool_or_anonymous_token
+from ..core.simple_account_manager import handle_401_error, handle_429_error, get_next_account
 from ..core.stream_processor import get_stream_processor, set_websocket_manager
 from ..config.models import get_all_unique_models
 from ..config.settings import CLIENT_VERSION, OS_CATEGORY, OS_NAME, OS_VERSION, WARP_URL as CONFIG_WARP_URL
@@ -392,7 +393,7 @@ async def send_to_warp_api(
         actual_data = _encode_smd_inplace(actual_data)
         protobuf_bytes = dict_to_protobuf_bytes(actual_data, request.message_type)
         logger.info(f"✅ JSON编码为protobuf成功: {len(protobuf_bytes)} 字节")
-        from ..warp.api_client import send_protobuf_to_warp_api
+        from ..warp.api_client_concurrent import send_protobuf_to_warp_api
         response_text, conversation_id, task_id = await send_protobuf_to_warp_api(protobuf_bytes, show_all_events=show_all_events)
         await manager.log_packet("warp_request", actual_data, len(protobuf_bytes))
         await manager.log_packet("warp_response", {"response": response_text, "conversation_id": conversation_id, "task_id": task_id}, len(response_text.encode()))
@@ -426,7 +427,7 @@ async def send_to_warp_api_parsed(
         actual_data = _encode_smd_inplace(actual_data)
         protobuf_bytes = dict_to_protobuf_bytes(actual_data, request.message_type)
         logger.info(f"✅ JSON编码为protobuf成功: {len(protobuf_bytes)} 字节")
-        from ..warp.api_client import send_protobuf_to_warp_api_parsed
+        from ..warp.api_client_concurrent import send_protobuf_to_warp_api_parsed
         response_text, conversation_id, task_id, parsed_events = await send_protobuf_to_warp_api_parsed(protobuf_bytes)
         parsed_events = _decode_smd_inplace(parsed_events)
         await manager.log_packet("warp_request_parsed", actual_data, len(protobuf_bytes))
@@ -493,9 +494,11 @@ async def send_to_warp_api_stream_sse(request: EncodeRequest):
                 verify_opt = False
                 logger.warning("TLS verification disabled via WARP_INSECURE_TLS for Warp API stream endpoint")
             async with httpx.AsyncClient(http2=True, timeout=httpx.Timeout(60.0), verify=verify_opt, trust_env=True) as client:
-                # 最多尝试两次：第一次失败且为配额429时申请匿名token并重试一次
+                # 增加重试次数，静默处理401/429错误
                 jwt = None
-                for attempt in range(2):
+                max_attempts = 20  # 增加到20次，确保有足够的账号切换机会
+                silent_retry_count = 0  # 静默重试计数
+                for attempt in range(max_attempts):
                     if attempt == 0 or jwt is None:
                         jwt = await get_valid_jwt()
                     headers = {
@@ -512,20 +515,59 @@ async def send_to_warp_api_stream_sse(request: EncodeRequest):
                         if response.status_code != 200:
                             error_text = await response.aread()
                             error_content = error_text.decode("utf-8") if error_text else ""
-                            # 429 且包含配额信息时，申请匿名token后重试一次
-                            if response.status_code == 429 and attempt == 0 and (
-                                ("No remaining quota" in error_content) or ("No AI requests remaining" in error_content)
-                            ):
-                                logger.warning("Warp API 返回 429 (额度用尽, SSE 代理)。尝试获取新token并重试一次…")
+                            
+                            # 429错误 - 额度用尽，静默切换账号
+                            if response.status_code == 429:
+                                silent_retry_count += 1
+                                # 静默处理，不打印警告日志
                                 try:
-                                    new_jwt = await acquire_pool_or_anonymous_token()
+                                    new_jwt = await handle_429_error()  # 获取下一个账号
+                                    if new_jwt:
+                                        jwt = new_jwt
+                                        await asyncio.sleep(0.3)  # 短暂等待
+                                        continue  # 静默重试
                                 except Exception:
-                                    new_jwt = None
-                                if new_jwt:
-                                    jwt = new_jwt
-                                    # 重试
+                                    pass  # 静默处理异常
+                                # 如果无法切换，继续尝试
+                                if attempt < max_attempts - 1:
+                                    await asyncio.sleep(1)
                                     continue
-                            logger.error(f"Warp API HTTP error {response.status_code}: {error_content[:300]}")
+                            
+                            # 401错误 - JWT过期，静默处理
+                            elif response.status_code == 401:
+                                silent_retry_count += 1
+                                # 静默处理，不打印警告日志
+                                try:
+                                    new_jwt = await handle_401_error()  # 尝试刷新或获取新账号
+                                    if new_jwt:
+                                        jwt = new_jwt
+                                        await asyncio.sleep(0.3)  # 短暂等待
+                                        continue  # 静默重试
+                                except Exception:
+                                    pass  # 静默处理异常
+                                # 如果无法刷新，继续尝试
+                                if attempt < max_attempts - 1:
+                                    await asyncio.sleep(1)
+                                    continue
+                            
+                            # 其他错误，如果还有重试机会就继续
+                            if attempt < max_attempts - 1:
+                                # 只有非401/429错误才记录日志
+                                if response.status_code not in [401, 429]:
+                                    logger.warning(f"HTTP {response.status_code}，将重试 ({attempt+2}/{max_attempts})")
+                                await asyncio.sleep(1)  # 等待1秒再重试
+                                continue
+                            
+                            # 所有重试都失败
+                            # 401和429静默处理，不返回错误
+                            if response.status_code in [401, 429]:
+                                # 静默失败，返回空响应而不是错误
+                                yield "data: {\"delta\": {\"text\": \"\"}}\n\n"
+                                yield "data: [DONE]\n\n"
+                                return
+                            
+                            # 其他错误才返回错误信息
+                            logger.error(f"Warp API 所有重试失败 {response.status_code}: {error_content[:300]}")
                             yield f"data: {{\"error\": \"HTTP {response.status_code}\"}}\n\n"
                             yield "data: [DONE]\n\n"
                             return

@@ -19,7 +19,12 @@ from .packets import packet_template, map_history_to_warp_messages, attach_user_
 from .state import STATE
 from .config import BRIDGE_BASE_URL
 from .bridge import initialize_once
-from .sse_transform import stream_openai_sse
+# from .sse_transform import stream_openai_sse
+# 使用优化版本，更快且不吞字
+try:
+    from .sse_transform_optimized import stream_openai_sse_fast as stream_openai_sse
+except ImportError:
+    from .sse_transform import stream_openai_sse
 
 
 router = APIRouter()
